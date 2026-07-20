@@ -135,6 +135,9 @@ def retry_with_backoff(func, max_retries: int = API_RETRY_ATTEMPTS):
         try:
             return func()
         except requests.exceptions.RequestException as exc:
+            resp = getattr(exc, "response", None)
+            if resp is not None and 400 <= resp.status_code < 500 and resp.status_code != 429:
+                raise  # permanent (auth/plan) error: do not retry
             if attempt == max_retries - 1:
                 raise
             wait_time = BASE_DELAY * (2 ** attempt) + random.uniform(0, 1)
