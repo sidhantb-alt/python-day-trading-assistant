@@ -1,0 +1,15 @@
+# Day Trading Assistant — dependencies
+#
+# Deliberately lean. Technical indicators (VWAP/RSI/EMA/MACD/ATR) are computed
+# in plain pandas/numpy inside day_trading_assistant.py, so there is NO
+# dependency on pandas_ta (whose stable release was removed from PyPI and whose
+# newer versions require Python 3.12+). This keeps the package portable.
+
+numpy>=1.23
+pandas>=1.5
+requests>=2.28
+python-dotenv>=1.0
+tzdata>=2023.3            # timezone DB (needed on minimal systems for US/Eastern)
+
+# Optional — only needed if ENABLE_GSHEET=true (Google Sheets output)
+gspread>=5.12,<7.0

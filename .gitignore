@@ -1,0 +1,24 @@
+# ── SECRETS — never commit these ─────────────────────────────────────────────
+.env
+creds.json
+*.creds.json
+service_account*.json
+
+# Output
+signals.csv
+*.csv
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
