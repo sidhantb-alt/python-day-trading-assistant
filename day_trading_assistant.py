@@ -548,7 +548,9 @@ def build_trade_plan(ticker: str, df: pd.DataFrame, rec: dict) -> Optional[dict]
     risk_per_share = abs(entry - stop)
     max_loss = BUYING_POWER * RISK_PER_TRADE
     shares_by_risk = max_loss / risk_per_share if risk_per_share > 0 else 0
-    shares_by_size = (BUYING_POWER * MAX_POSITION_SIZE) / entry if entry > 0 else 0
+    # Cap each position so MAX_TRADES full positions can't exceed 100% of capital
+    per_trade_cap = min(MAX_POSITION_SIZE, 1.0 / MAX_TRADES)
+    shares_by_size = (BUYING_POWER * per_trade_cap) / entry if entry > 0 else 0
     shares = max(int(min(shares_by_risk, shares_by_size)), 1)
 
     risk_amount = shares * risk_per_share
